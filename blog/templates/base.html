@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{% endblock %} | My Blog</title>
+    <title>{%block title%}{%endblock%} | My blog</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
@@ -13,18 +13,20 @@
             <ul>
                 <li><a href="{% url 'blog:home' %}">Home</a></li>
                 <li><a href="{% url 'blog:about' %}">About</a></li>
-                <li><a href="#">Search</a></li>
+                <li><a href="{% url 'blog:post_create' %}">Create New Post</a></li>
+                <li><a href="{% url 'blog:post_list' %}">Search</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        {% block main%} {% endblock %}
+        {%block content%}{%endblock%}
     </main>
 
     <footer>
-        Copyright 2026
+        copyright 2026
     </footer>
-    
+
+
 </body>
 </html>
